@@ -1,0 +1,36 @@
+<!-- src/main/resources/static/dashboard.html -->
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8" />
+    <title>Dashboard</title>
+</head>
+<body>
+<h2>Dashboard</h2>
+<pre id="dashboardData">Loading...</pre>
+
+<script>
+    const token = localStorage.getItem('jwtToken');
+
+    if (!token) {
+      document.getElementById('dashboardData').textContent = 'You are not logged in. Go to login.';
+    } else {
+      fetch('http://localhost:8085/dashboard', {
+        headers: {
+          'Authorization': 'Bearer ' + token
+        }
+      })
+      .then(resp => {
+        if (!resp.ok) throw new Error('Error ' + resp.status);
+        return resp.json();
+      })
+      .then(data => {
+        document.getElementById('dashboardData').textContent = JSON.stringify(data, null, 2);
+      })
+      .catch(err => {
+        document.getElementById('dashboardData').textContent = 'Error: ' + err.message;
+      });
+    }
+</script>
+</body>
+</html>
